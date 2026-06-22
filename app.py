@@ -1,6 +1,6 @@
 import hashlib
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, redirect, render_template, request, url_for
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 
@@ -21,6 +21,11 @@ limiter = Limiter(
 )
 
 storage.init_db()
+
+
+@app.route("/")
+def index():
+    return redirect(url_for("dashboard"))
 
 
 def _run_pipeline(
