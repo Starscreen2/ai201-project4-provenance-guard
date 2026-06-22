@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Provenance Guard — Analytics</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+  <header>
+    <h1>Provenance Guard</h1>
+    <p class="subtitle">Detection Analytics Dashboard</p>
+  </header>
+
+  <main>
+    <section class="metrics">
+      <div class="card">
+        <h2>Total Submissions</h2>
+        <p class="value">{{ stats.total_submissions }}</p>
+      </div>
+      <div class="card">
+        <h2>Appeal Rate</h2>
+        <p class="value">{{ stats.appeal_rate_percent }}%</p>
+      </div>
+      <div class="card">
+        <h2>Avg Confidence (7d)</h2>
+        <p class="value">{{ stats.avg_confidence_7d }}</p>
+      </div>
+      <div class="card">
+        <h2>Verified Certificates</h2>
+        <p class="value">{{ stats.certified_count }}</p>
+      </div>
+    </section>
+
+    <section class="breakdown">
+      <h2>Attribution Breakdown</h2>
+      <div class="bars">
+        {% set total = stats.total_submissions or 1 %}
+        {% for label, count in stats.attribution_breakdown.items() %}
+        <div class="bar-row">
+          <span class="bar-label">{{ label.replace('_', ' ').title() }}</span>
+          <div class="bar-track">
+            <div class="bar-fill bar-{{ label }}" style="width: {{ (count / total * 100)|round(1) }}%"></div>
+          </div>
+          <span class="bar-count">{{ count }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="api-link">
+      <p>Raw JSON: <a href="/api/stats">/api/stats</a> · Audit log: <a href="/log">/log</a></p>
+    </section>
+  </main>
+</body>
+</html>
